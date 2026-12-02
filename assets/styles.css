@@ -1347,3 +1347,41 @@ section[id] { scroll-margin-top: 96px; }
   z-index: 0;
 }
 .home-hero-photo.home-hero-photo-loaded::after { z-index: 1; }
+
+
+/* ---------- Contact page: responsive layout and full-width embedded form ---------- */
+.contact-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+.contact-layout > * {
+  min-width: 0;
+}
+.contact-layout .card {
+  min-width: 0;
+}
+.google-form-embed {
+  width: 100%;
+  min-width: 0;
+}
+.google-form-embed iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 0;
+}
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-layout .card,
+  .google-form-embed {
+    width: 100%;
+    min-width: 0;
+  }
+  .google-form-embed iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,4 +1,9 @@
 {
+  "verified": false,
+  "verification_note": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ",
+  "minimum_consumption": 0,
+  "minimum_charge": 0,
+  "excess_rate": 0,
   "tiers": [
     {
       "label": "First 150 cu.m. (minimum)",
@@ -22,10 +27,5 @@
       "name": "Reconnection fee",
       "amount": 80
     }
-  ],
-  "verified": false,
-  "verification_note": "Water rates are hidden until Finance verifies the current approved schedule. Please contact CWD for current rates.",
-  "minimum_consumption": 0,
-  "minimum_charge": 0,
-  "excess_rate": 0
+  ]
 }

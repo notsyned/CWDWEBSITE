@@ -1385,3 +1385,33 @@ section[id] { scroll-margin-top: 96px; }
     max-width: 100%;
   }
 }
+
+
+/* ---------- Privacy Notice page ---------- */
+.privacy-content {
+  max-width: 960px;
+}
+.privacy-notice p {
+  margin: 0 0 1rem;
+  line-height: 1.7;
+}
+.privacy-notice ul {
+  margin: 0 0 1.2rem;
+  padding-left: 1.35rem;
+}
+.privacy-notice li {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+.privacy-notice h2 {
+  margin: 1.8rem 0 0.7rem;
+  font-size: 1.25rem;
+}
+.privacy-notice h2:first-of-type {
+  margin-top: 1.2rem;
+}
+.contact-privacy-link {
+  margin: 0.4rem 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}

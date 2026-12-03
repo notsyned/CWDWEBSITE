@@ -959,3 +959,139 @@ content:
           - name: button
             label: Search button
             type: string
+
+  - name: privacy_notice
+    label: Privacy Notice
+    type: file
+    path: data/privacy.json
+    format: json
+    fields:
+      - name: title
+        label: Page heading
+        type: string
+      - name: hero_intro
+        label: Introduction under page heading
+        type: text
+      - name: last_updated
+        label: Last updated date
+        type: string
+      - name: introduction
+        label: Notice overview
+        type: text
+      - name: responsible_heading
+        label: Section 1 heading
+        type: string
+      - name: responsible_body
+        label: Section 1 responsible organization
+        type: text
+      - name: address
+        label: CWD office address
+        type: string
+      - name: email
+        label: CWD contact email
+        type: string
+      - name: email_href
+        label: Email link (mailto:)
+        type: string
+      - name: phone
+        label: CWD telephone display
+        type: string
+      - name: phone_href
+        label: Telephone link (tel:)
+        type: string
+      - name: privacy_contact
+        label: Privacy request instructions
+        type: text
+      - name: collected_heading
+        label: Section 2 heading
+        type: string
+      - name: collected_intro
+        label: Section 2 introduction
+        type: text
+      - name: collected_items
+        label: Information collected list
+        type: string
+        list: true
+      - name: collected_google_note
+        label: Section 2 Google Forms note
+        type: text
+      - name: purposes_heading
+        label: Section 3 heading
+        type: string
+      - name: purposes_intro
+        label: Section 3 introduction
+        type: text
+      - name: purposes_items
+        label: Uses of information list
+        type: string
+        list: true
+      - name: purposes_lawful_basis
+        label: Section 3 lawful basis
+        type: text
+      - name: access_heading
+        label: Section 4 heading
+        type: string
+      - name: access_intro
+        label: Section 4 introduction
+        type: text
+      - name: access_recipients
+        label: People or organizations who may access information
+        type: string
+        list: true
+      - name: access_note
+        label: Section 4 sharing note
+        type: text
+      - name: retention_heading
+        label: Section 5 heading
+        type: string
+      - name: retention_body
+        label: Section 5 retention introduction
+        type: text
+      - name: retention_reference_link_text
+        label: National Archives reference link text
+        type: string
+      - name: retention_after_link
+        label: Section 5 text after records schedule link
+        type: text
+      - name: retention_period
+        label: General inquiry retention reference
+        type: string
+      - name: retention_note
+        label: Section 5 retention qualifications
+        type: text
+      - name: security_heading
+        label: Section 6 heading
+        type: string
+      - name: security_body
+        label: Section 6 security practices
+        type: text
+      - name: rights_heading
+        label: Section 7 heading
+        type: string
+      - name: rights_body
+        label: Section 7 privacy rights
+        type: text
+      - name: rights_npc_link_text
+        label: National Privacy Commission link text
+        type: string
+      - name: rights_law_link_text
+        label: Data Privacy Act link text
+        type: string
+      - name: google_heading
+        label: Section 8 heading
+        type: string
+      - name: google_body_intro
+        label: Section 8 text before Google Privacy Policy link
+        type: text
+      - name: google_policy_link_text
+        label: Google Privacy Policy link text
+        type: string
+      - name: google_body_end
+        label: Section 8 text after Google Privacy Policy link
+        type: text
+      - name: updates_heading
+        label: Section 9 heading
+        type: string
+      - name: updates_body
+        label: Section 9 notice updates
+        type: text

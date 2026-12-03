@@ -178,5 +178,140 @@
 </footer>
 
 <script src="assets/script.js?v=cms-binding-fix-20261126"></script>
+
+<script>
+(function () {
+  if ((window.location.pathname.split("/").pop() || "index.html") !== "privacy.html") return;
+  var article = document.querySelector(".privacy-notice");
+  if (!article) return;
+
+  function node(tag, text) {
+    var element = document.createElement(tag);
+    if (text !== undefined && text !== null) element.textContent = String(text);
+    return element;
+  }
+  function paragraph(text) {
+    article.appendChild(node("p", text));
+  }
+  function heading(text) {
+    article.appendChild(node("h2", text));
+  }
+  function list(items) {
+    var ul = document.createElement("ul");
+    (Array.isArray(items) ? items : []).forEach(function (text) {
+      ul.appendChild(node("li", text));
+    });
+    if (ul.children.length) article.appendChild(ul);
+  }
+  function link(href, text) {
+    var a = node("a", text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  function appendContactDetails(data) {
+    var p = document.createElement("p");
+    p.appendChild(node("strong", "Address: "));
+    p.appendChild(node("span", data.address));
+    p.appendChild(document.createElement("br"));
+    p.appendChild(node("strong", "Email: "));
+    var email = node("a", data.email);
+    email.href = data.email_href;
+    p.appendChild(email);
+    p.appendChild(document.createElement("br"));
+    p.appendChild(node("strong", "Telephone: "));
+    var phone = node("a", data.phone);
+    phone.href = data.phone_href;
+    p.appendChild(phone);
+    article.appendChild(p);
+  }
+  function render(data) {
+    article.replaceChildren();
+    var updated = document.createElement("p");
+    updated.appendChild(node("strong", "Last updated: "));
+    updated.appendChild(document.createTextNode(String(data.last_updated || "")));
+    article.appendChild(updated);
+
+    paragraph(data.introduction);
+
+    heading(data.responsible_heading);
+    paragraph(data.responsible_body);
+    appendContactDetails(data);
+    paragraph(data.privacy_contact);
+
+    heading(data.collected_heading);
+    paragraph(data.collected_intro);
+    list(data.collected_items);
+    paragraph(data.collected_google_note);
+
+    heading(data.purposes_heading);
+    paragraph(data.purposes_intro);
+    list(data.purposes_items);
+    paragraph(data.purposes_lawful_basis);
+
+    heading(data.access_heading);
+    paragraph(data.access_intro);
+    list(data.access_recipients);
+    paragraph(data.access_note);
+
+    heading(data.retention_heading);
+    var retention = document.createElement("p");
+    retention.appendChild(document.createTextNode(String(data.retention_body || "") + " "));
+    retention.appendChild(link("https://nationalarchives.gov.ph/wp-content/uploads/2024/02/NAP_General_Circular_No_5.pdf#page=7", data.retention_reference_link_text));
+    retention.appendChild(document.createTextNode(", " + String(data.retention_after_link || "") + " "));
+    retention.appendChild(node("strong", data.retention_period));
+    article.appendChild(retention);
+    paragraph(data.retention_note);
+
+    heading(data.security_heading);
+    paragraph(data.security_body);
+
+    heading(data.rights_heading);
+    paragraph(data.rights_body);
+    var rightsLinks = document.createElement("p");
+    rightsLinks.appendChild(document.createTextNode("You may also learn more from the "));
+    rightsLinks.appendChild(link("https://privacy.gov.ph/the-right-to-be-informed/", data.rights_npc_link_text));
+    rightsLinks.appendChild(document.createTextNode(" and the "));
+    rightsLinks.appendChild(link("https://privacy.gov.ph/Data-Privacy-Act/", data.rights_law_link_text));
+    rightsLinks.appendChild(document.createTextNode("."));
+    article.appendChild(rightsLinks);
+
+    heading(data.google_heading);
+    var google = document.createElement("p");
+    google.appendChild(document.createTextNode(String(data.google_body_intro || "") + " "));
+    google.appendChild(link("https://policies.google.com/privacy", data.google_policy_link_text));
+    google.appendChild(document.createTextNode(" " + String(data.google_body_end || "")));
+    article.appendChild(google);
+
+    heading(data.updates_heading);
+    paragraph(data.updates_body);
+  }
+
+  fetch("data/privacy.json?cms-privacy=20261203", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Privacy Notice CMS content unavailable");
+      return response.json();
+    })
+    .then(render)
+    .catch(function (error) {
+      console.error("Privacy Notice CMS content could not be loaded; static notice remains visible.", error);
+    });
+
+  var hero = document.querySelector(".contact-hero-content");
+  if (hero) {
+    fetch("data/privacy.json?cms-privacy-hero=20261203", { cache: "no-store" })
+      .then(function (response) { if (!response.ok) throw new Error("Privacy hero content unavailable"); return response.json(); })
+      .then(function (data) {
+        var title = hero.querySelector("h1");
+        var intro = hero.querySelector("p");
+        if (title && data.title) title.textContent = data.title;
+        if (intro && data.hero_intro) intro.textContent = data.hero_intro;
+      })
+      .catch(function () {});
+  }
+})();
+</script>
+
 </body>
 </html>
